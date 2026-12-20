@@ -2,17 +2,23 @@
 build/
 cmake-build-*/
 out/
+_deps/
 *.o
 *.obj
 *.exe
 *.a
 
 # Runtime data (never commit databases or secrets)
-data/
+data/*
+!data/.gitkeep
 *.db
 *.db-wal
 *.db-shm
+*.db-journal
 .env
+
+# Generated files
+statements/
 
 # IDE / OS
 .vscode/*
