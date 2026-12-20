@@ -4,9 +4,9 @@ Work is only marked Completed after it is built, tested where applicable, commit
 
 | Phase | Title | Status |
 |---|---|---|
-| 0 | Repository setup and project inspection | Done locally; NOT pushed (blocked) |
-| 1 | Project foundation and build system | Done locally (built, 11 smoke checks pass); NOT pushed (blocked) |
-| 2 | Database and C++ OOP architecture | Done locally (25 unit tests pass); NOT pushed (blocked) |
+| 0 | Repository setup and project inspection | Completed |
+| 1 | Project foundation and build system | Completed |
+| 2 | Database and C++ OOP architecture | Completed |
 | 3 | Authentication and customer management | Completed |
 | 4 | Core banking operations | Completed |
 | 5 | Admin system | Completed |
