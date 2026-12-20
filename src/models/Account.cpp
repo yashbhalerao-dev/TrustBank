@@ -1,5 +1,6 @@
 #include "models/Account.hpp"
 
+#include <limits>
 #include <ostream>
 
 #include "utils/Exceptions.hpp"
@@ -53,6 +54,8 @@ void Account::requireValidAmount(Money amount) {
 void Account::deposit(Money amount) {
     requireActive("deposit");
     requireValidAmount(amount);
+    if (balance_ > std::numeric_limits<Money>::max() - amount)
+        throw RuleViolationException("The resulting balance is too large.");
     balance_ += amount;
 }
 

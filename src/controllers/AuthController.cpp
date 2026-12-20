@@ -49,6 +49,24 @@ void registerAuthRoutes(crow::SimpleApp& app, AuthService& auth, CustomerReposit
         });
     });
 
+    CROW_ROUTE(app, "/api/admin/login").methods(HTTPMethod::POST)([&](const crow::request& req) {
+        return http::guard([&] {
+            const auto b = http::parseBody(req);
+            const auto r = auth.login("admin", http::getString(b, "email"), http::getString(b, "password"),
+                                      req.remote_ip_address);
+            crow::json::wvalue d;
+            d["role"] = r.role;
+            d["csrfToken"] = r.csrfToken;
+            const auto a = admins.findById(r.userId);
+            d["user"]["id"] = a->id();
+            d["user"]["fullName"] = a->fullName();
+            d["user"]["email"] = a->email();
+            auto res = response::ok(std::move(d));
+            res.add_header("Set-Cookie", http::sessionCookie(r.token, auth.sessionTtlMinutes() * 60, cookieSecure));
+            return res;
+        });
+    });
+
     CROW_ROUTE(app, "/api/auth/logout").methods(HTTPMethod::POST)([&](const crow::request& req) {
         return http::guard([&] {
             http::authenticate(auth, req, "");

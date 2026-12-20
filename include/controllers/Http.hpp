@@ -81,6 +81,12 @@ crow::response guard(F&& f) {
     } catch (const DatabaseException& e) {
         std::cerr << "[db] " << e.detail() << "\n";
         return response::error(e.httpStatus(), e.code(), e.what());
+    } catch (const InsufficientFundsException& e) {
+        return response::error(400, e.code(), e.what());
+    } catch (const AccountStateException& e) {
+        return response::error(e.httpStatus(), e.code(), e.what());
+    } catch (const RuleViolationException& e) {
+        return response::error(422, e.code(), e.what());
     } catch (const TrustBankException& e) {
         return response::error(e.httpStatus(), e.code(), e.what());
     } catch (const std::exception& e) {

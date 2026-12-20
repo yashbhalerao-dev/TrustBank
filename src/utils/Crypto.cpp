@@ -103,6 +103,14 @@ std::string randomHex(std::size_t n) {
     return toHex(reinterpret_cast<const unsigned char*>(raw.data()), raw.size());
 }
 
+std::string randomDigits(std::size_t n) {
+    const std::string raw = randomBytes(n);
+    std::string out;
+    out.reserve(n);
+    for (unsigned char c : raw) out.push_back(static_cast<char>('0' + (c % 10)));
+    return out;
+}
+
 bool constantTimeEquals(const std::string& a, const std::string& b) {
     unsigned char diff = static_cast<unsigned char>(a.size() != b.size());
     const std::size_t n = a.size() < b.size() ? a.size() : b.size();

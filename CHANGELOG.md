@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Added (Phase 4-8)
+- Savings and Current account creation, unique `TB` account numbers and customer account management.
+- Exact integer-paise deposits, withdrawals, account-to-account transfers and shared-reference double-entry ledger records.
+- Atomic SQLite `BEGIN IMMEDIATE` operations with automatic rollback.
+- Transaction filtering, sorting and pagination, plus CSV statement export.
+- Separate admin login, protected customer/account administration, account blocking and transaction monitoring.
+- Real dashboard statistics and rule-based high-value suspicious transaction detection.
+- Responsive customer/admin SPA with landing, authentication, dashboard, accounts, transfer, statements, profile and team pages.
+- Banking/admin integration coverage and Windows setup/run scripts.
+
 ### Added (Phase 2)
 - SQLite schema v1 (customers, admins, accounts, transactions, sessions) with FKs, CHECKs, unique constraints, indexes; auto-created at startup.
 - `Database` transactions (RAII, `BEGIN IMMEDIATE`, auto-rollback) + shared mutex; `Statement` RAII prepared statements with typed binds and error mapping.

@@ -41,7 +41,7 @@ public:
 };
 class InsufficientFundsException : public TrustBankException {
 public:
-    explicit InsufficientFundsException(const std::string& m) : TrustBankException("INSUFFICIENT_FUNDS", m, 422) {}
+    explicit InsufficientFundsException(const std::string& m) : TrustBankException("INSUFFICIENT_FUNDS", m, 400) {}
 };
 class RuleViolationException : public TrustBankException {
 public:

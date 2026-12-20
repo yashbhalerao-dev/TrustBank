@@ -1,19 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TrustBank</title>
+  <meta name="theme-color" content="#592B9B">
+  <title>TrustBank — NeuroSquad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Sometype+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
 </head>
 <body>
-  <h1>TrustBank</h1>
-  <p>Phase 1 skeleton. The full TryGC-styled interface arrives in Phase 6.</p>
-  <p id="status">Checking server...</p>
-  <script>
-    fetch('/api/health').then(r => r.json()).then(j => {
-      document.getElementById('status').textContent =
-        'Server ' + j.data.status + ' - SQLite ' + j.data.database.sqlite_version;
-    }).catch(() => { document.getElementById('status').textContent = 'Server unreachable'; });
-  </script>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#landing" aria-label="TrustBank home"><span class="brand-mark">T</span><span>TrustBank</span></a>
+    <nav class="nav" id="mainNav"></nav>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
 </body>
 </html>

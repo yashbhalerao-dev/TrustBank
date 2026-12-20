@@ -1,13 +1,13 @@
 # TrustBank Architecture
 
-> Phase 0 outline of the intended design; no code exists yet.
+> Implemented three-layer backend plus a single-page frontend.
 
 ```text
 Browser (vanilla JS, Fetch API)
    |  JSON over HTTP, cookie session + CSRF header
 Controllers   - HTTP parsing and JSON responses
-Middleware    - authentication, admin authorization, rate limiting
-Services      - business rules
+Middleware    - authentication, admin authorization, CSRF, rate limiting
+Services      - authentication and banking business rules
 Repositories  - SQL with prepared statements
 Database      - SQLite3 connection, schema, transactions
 ```

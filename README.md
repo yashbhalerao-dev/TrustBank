@@ -10,7 +10,7 @@ TrustBank is a full-stack Online Bank Management System built with **C++ (Crow f
 
 Built phase by phase. See [ROADMAP.md](ROADMAP.md) for current status and [CONTINUATION_LOG.md](CONTINUATION_LOG.md) for the exact repository state and next steps.
 
-**Working now (Phase 1 skeleton):** CMake build, Crow server on port 18080, `GET /api/health` (checks the SQLite connection), static frontend serving from `frontend/`, JSON 404s for unknown `/api/*` paths. Banking features arrive in later phases.
+**Working now:** customer and admin authentication, Savings and Current accounts, exact-paise deposits and withdrawals, atomic account transfers, paginated transaction history, CSV statements, protected admin operations, real database statistics and a responsive SPA.
 
 ## Build and run (Linux / macOS)
 
