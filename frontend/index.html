@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrustBank</title>
+</head>
+<body>
+  <h1>TrustBank</h1>
+  <p>Phase 1 skeleton. The full TryGC-styled interface arrives in Phase 6.</p>
+  <p id="status">Checking server...</p>
+  <script>
+    fetch('/api/health').then(r => r.json()).then(j => {
+      document.getElementById('status').textContent =
+        'Server ' + j.data.status + ' - SQLite ' + j.data.database.sqlite_version;
+    }).catch(() => { document.getElementById('status').textContent = 'Server unreachable'; });
+  </script>
+</body>
+</html>

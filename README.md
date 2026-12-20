@@ -8,9 +8,30 @@ TrustBank is a full-stack Online Bank Management System built with **C++ (Crow f
 
 ## Status
 
-Built phase by phase. See [ROADMAP.md](ROADMAP.md) for current status and [CONTINUATION_LOG.md](CONTINUATION_LOG.md) for the exact repository state and next steps. No application code exists yet.
+Built phase by phase. See [ROADMAP.md](ROADMAP.md) for current status and [CONTINUATION_LOG.md](CONTINUATION_LOG.md) for the exact repository state and next steps.
 
-## Planned technology stack
+**Working now (Phase 1 skeleton):** CMake build, Crow server on port 18080, `GET /api/health` (checks the SQLite connection), static frontend serving from `frontend/`, JSON 404s for unknown `/api/*` paths. Banking features arrive in later phases.
+
+## Build and run (Linux / macOS)
+
+Prerequisites: g++ 9+ (C++17), CMake 3.18+, SQLite3 dev package (`libsqlite3-dev`), internet access on first configure (Crow 1.2.0 and Asio 1.30.2 are downloaded and SHA256-verified).
+
+```bash
+cmake -S . -B build
+cmake --build build -j
+./build/trustbank          # then open http://localhost:18080
+cd build && ctest --output-on-failure   # HTTP smoke test
+```
+
+## Build and run (Windows 11, MSYS2 MinGW-w64)
+
+Install MSYS2, then in the *MSYS2 MINGW64* shell: `pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-make mingw-w64-x86_64-sqlite3`, add `C:\msys64\mingw64\bin` to PATH, then run `scripts\setup_windows.bat` and `scripts\run.bat`. *The Windows scripts have not yet been executed on Windows.*
+
+## Configuration
+
+Environment variables (or a `.env` file in the working directory; see `.env.example`): `TRUSTBANK_PORT` (default 18080), `TRUSTBANK_DB_PATH` (default `data/trustbank.db`), `TRUSTBANK_FRONTEND_DIR` (default `frontend`).
+
+## Technology stack
 
 - C++17, Crow 1.2.0 (header-only, standalone Asio), CMake
 - SQLite3 with prepared statements and transactions

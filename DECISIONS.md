@@ -23,3 +23,9 @@ Server-side `sessions` table, random 256-bit token stored hashed, `HttpOnly; Sam
 
 ## D-008 Layers
 Controllers -> Services -> Repositories -> Database; domain models (abstract `Account`, `SavingsAccount`, `CurrentAccount`) carry account rules.
+
+## D-009 Static files via catch-all, unknown API via wildcard route
+Crow mis-frames JSON bodies written into the catch-all handler's `response&` (headers truncated after Content-Length, no body). Unknown `/api/...` therefore uses a normal wildcard route `/api/<path>`; literal API routes take priority. The catch-all only serves static files (and plain-text 404/405).
+
+## D-010 Dependencies as headers only
+Crow's own CMakeLists is not used (`SOURCE_SUBDIR` pointed at a non-existent dir); we add its include path and define `ASIO_STANDALONE`. Archives are SHA256-pinned.
