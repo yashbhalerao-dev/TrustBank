@@ -1,10 +1,14 @@
 #include <exception>
 #include <iostream>
 
+#include "controllers/AuthController.hpp"
 #include "controllers/HealthController.hpp"
 #include "controllers/StaticController.hpp"
 #include "crow.h"
 #include "database/Database.hpp"
+#include "repositories/AdminRepository.hpp"
+#include "repositories/CustomerRepository.hpp"
+#include "services/AuthService.hpp"
 #include "utils/Config.hpp"
 
 int main() {
@@ -13,8 +17,18 @@ int main() {
         trustbank::Database db(cfg.dbPath);
         db.initializeSchema();  // creates tables on first start; no-op afterwards
 
+        trustbank::CustomerRepository customers(db);
+        trustbank::AdminRepository admins(db);
+        trustbank::AuthService auth(db, cfg.sessionTtlMinutes);
+        if (!cfg.seedAdminEmail.empty() && !cfg.seedAdminPassword.empty()) {
+            if (auth.seedAdminIfEmpty(cfg.seedAdminEmail, cfg.seedAdminPassword)) {
+                std::cout << "Seeded first administrator: " << cfg.seedAdminEmail << "\n";
+            }
+        }
+
         crow::SimpleApp app;
         trustbank::registerHealthRoutes(app, db);
+        trustbank::registerAuthRoutes(app, auth, customers, admins, cfg.cookieSecure);
         trustbank::registerStaticRoutes(app, cfg.frontendDir);  // must be last (catch-all)
 
         std::cout << "TrustBank " << TRUSTBANK_VERSION << " listening on http://localhost:" << cfg.port

@@ -51,6 +51,16 @@ class AccountStateException : public TrustBankException {
 public:
     explicit AccountStateException(const std::string& m) : TrustBankException("ACCOUNT_NOT_ACTIVE", m, 403) {}
 };
+// Brute-force / abuse protection. Controllers add a Retry-After header.
+class TooManyRequestsException : public TrustBankException {
+public:
+    TooManyRequestsException(const std::string& m, int retryAfterSeconds)
+        : TrustBankException("RATE_LIMITED", m, 429), retryAfter_(retryAfterSeconds < 1 ? 1 : retryAfterSeconds) {}
+    int retryAfterSeconds() const noexcept { return retryAfter_; }
+
+private:
+    int retryAfter_;
+};
 // Internal failure. The public message is generic; the SQLite detail is kept
 // separately for logs and never sent to API clients.
 class DatabaseException : public TrustBankException {

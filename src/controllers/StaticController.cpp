@@ -26,8 +26,6 @@ const char* mimeFor(const std::string& ext) {
     return "application/octet-stream";
 }
 
-// Maps a URL path to a file strictly inside `root`. Returns nullopt for
-// traversal attempts, missing files or non-regular files.
 std::optional<fs::path> resolve(const fs::path& root, std::string url) {
     if (url.find('\0') != std::string::npos || url.find('\\') != std::string::npos) return std::nullopt;
     if (url.empty() || url[0] != '/') return std::nullopt;
@@ -40,7 +38,6 @@ std::optional<fs::path> resolve(const fs::path& root, std::string url) {
     if (fs::is_directory(candidate, ec)) candidate /= "index.html";
     candidate = fs::weakly_canonical(candidate, ec);
     if (ec || !fs::is_regular_file(candidate, ec)) return std::nullopt;
-    // Final containment check on the canonical path (defeats symlink escapes).
     auto r = root.begin();
     auto c = candidate.begin();
     for (; r != root.end(); ++r, ++c) {
@@ -55,10 +52,6 @@ void registerStaticRoutes(crow::SimpleApp& app, const std::string& frontendDir) 
     std::error_code ec;
     const fs::path root = fs::weakly_canonical(fs::path(frontendDir), ec);
 
-    // Unknown API paths get the standard JSON error envelope. This is a normal
-    // route (not the catch-all) because Crow mis-frames JSON bodies written
-    // into the catch-all's response object. Literal API routes registered
-    // elsewhere take priority over this wildcard.
     constexpr auto M_GET = crow::HTTPMethod::GET;
     constexpr auto M_POST = crow::HTTPMethod::POST;
     constexpr auto M_PUT = crow::HTTPMethod::PUT;
@@ -88,7 +81,7 @@ void registerStaticRoutes(crow::SimpleApp& app, const std::string& frontendDir) 
         std::ifstream in(*file, std::ios::binary);
         res.code = 200;
         res.set_header("Content-Type", mimeFor(file->extension().string()));
-        res.set_header("X-Content-Type-Options", "nosniff");
+        response::applySecurityHeaders(res);
         res.set_header("Cache-Control", "no-cache");
         if (req.method == crow::HTTPMethod::GET) {
             res.body.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
