@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added (Phase 2)
+- SQLite schema v1 (customers, admins, accounts, transactions, sessions) with FKs, CHECKs, unique constraints, indexes; auto-created at startup.
+- `Database` transactions (RAII, `BEGIN IMMEDIATE`, auto-rollback) + shared mutex; `Statement` RAII prepared statements with typed binds and error mapping.
+- Domain: abstract `User` -> `Customer`/`Admin`; abstract `Account` -> `SavingsAccount`/`CurrentAccount`; `AccountFactory`; `Transaction`; exception hierarchy; integer-paise `Money`.
+- Repositories: Customer, Admin, Account, Transaction (filters, search, sort whitelist, pagination, summaries).
+- `trustbank_tests` executable (25 tests) registered with CTest; docs/database_schema.md, docs/class_diagram.md.
+- `/api/health` now reports `schema_version`.
+
 ### Added (Phase 1)
 - CMake build (C++17) fetching pinned, hash-verified Crow 1.2.0 + standalone Asio 1.30.2; SQLite3 via find_package.
 - `Config` (env vars / `.env`), `Database` (RAII SQLite wrapper), JSON `response` helpers.

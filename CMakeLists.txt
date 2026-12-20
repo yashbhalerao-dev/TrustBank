@@ -63,6 +63,11 @@ target_link_libraries(trustbank PRIVATE trustbank_core)
 
 # ---- Tests ------------------------------------------------------------------
 enable_testing()
+file(GLOB TRUSTBANK_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/tests/*.cpp)
+add_executable(trustbank_tests ${TRUSTBANK_TEST_SOURCES})
+target_include_directories(trustbank_tests PRIVATE ${CMAKE_SOURCE_DIR}/tests)
+target_link_libraries(trustbank_tests PRIVATE trustbank_core)
+add_test(NAME unit_tests COMMAND trustbank_tests)
 if(NOT WIN32)
   add_test(NAME smoke_http
     COMMAND ${CMAKE_SOURCE_DIR}/scripts/smoke_test.sh $<TARGET_FILE:trustbank> ${CMAKE_SOURCE_DIR})

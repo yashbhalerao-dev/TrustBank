@@ -11,6 +11,7 @@ int main() {
     try {
         const auto cfg = trustbank::Config::load();
         trustbank::Database db(cfg.dbPath);
+        db.initializeSchema();  // creates tables on first start; no-op afterwards
 
         crow::SimpleApp app;
         trustbank::registerHealthRoutes(app, db);

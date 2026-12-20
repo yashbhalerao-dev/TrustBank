@@ -13,6 +13,7 @@ void registerHealthRoutes(crow::SimpleApp& app, const Database& db) {
         data["version"] = TRUSTBANK_VERSION;
         data["database"]["connected"] = dbUp;
         data["database"]["sqlite_version"] = Database::libraryVersion();
+        data["database"]["schema_version"] = db.schemaVersion();
         return response::ok(std::move(data), dbUp ? 200 : 503);
     });
 }
