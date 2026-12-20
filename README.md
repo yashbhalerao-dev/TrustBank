@@ -31,6 +31,16 @@ Install MSYS2, then in the *MSYS2 MINGW64* shell: `pacman -S --needed mingw-w64-
 
 Environment variables (or a `.env` file in the working directory; see `.env.example`): `TRUSTBANK_PORT` (default 18080), `TRUSTBANK_DB_PATH` (default `data/trustbank.db`), `TRUSTBANK_FRONTEND_DIR` (default `frontend`).
 
+## Demo data
+
+With the server running, seed two demo customers, four accounts, opening deposits and a sample transfer:
+
+```powershell
+.\scripts\seed_demo_data.ps1
+```
+
+The script prints the generated customer emails and account numbers. Both demo customers use `DemoPass123`. Every run creates new records; it does not delete or overwrite existing data.
+
 ## Technology stack
 
 - C++17, Crow 1.2.0 (header-only, standalone Asio), CMake
