@@ -1,0 +1,3 @@
+TrustBank GitHub write-access test
+Created: 2026-12-20
+Temporary file on a temporary branch. Safe to delete.
