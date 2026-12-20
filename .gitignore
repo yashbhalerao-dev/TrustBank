@@ -1,0 +1,23 @@
+# Build output
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.exe
+*.a
+
+# Runtime data (never commit databases or secrets)
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+
+# IDE / OS
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
