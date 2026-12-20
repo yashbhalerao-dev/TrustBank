@@ -25,14 +25,14 @@ bool looksLikeToken(const std::string& t) {
 
 }  // namespace
 
-AuthService::AuthService(Database& db, int sessionTtlMinutes)
+AuthService::AuthService(Database& db, int sessionTtlMinutes, int ipLimitScale)
     : customers_(db),
       admins_(db),
       sessions_(db),
       ttlMinutes_(sessionTtlMinutes),
       userLimiter_(5, kLockWindow),
-      ipLimiter_(30, kLockWindow),
-      registerLimiter_(10, std::chrono::minutes(10)),
+      ipLimiter_(30 * std::max(1, ipLimitScale), kLockWindow),
+      registerLimiter_(10 * std::max(1, ipLimitScale), std::chrono::minutes(10)),
       passwordLimiter_(5, kLockWindow),
       dummyHash_(PasswordHasher::hash(crypto::randomHex(16))) {}
 

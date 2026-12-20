@@ -27,7 +27,7 @@ public:
         std::string csrfToken;
     };
 
-    AuthService(Database& db, int sessionTtlMinutes);
+    AuthService(Database& db, int sessionTtlMinutes, int ipLimitScale = 1);
 
     std::int64_t registerCustomer(const std::string& fullName, const std::string& email, const std::string& phone,
                                   const std::string& password, const std::string& clientIp);

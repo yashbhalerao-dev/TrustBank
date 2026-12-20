@@ -163,10 +163,10 @@ TEST(auth_failures_are_uniform_and_lock_out) {
     try { a.login("customer", "ghost@example.com", "Wrong1234", kIp); } catch (const AuthenticationException& e) { noUser = e.what(); }
     CHECK(!wrongPw.empty());
     CHECK_EQ(wrongPw, noUser);  // no user enumeration
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 4; ++i) {
         CHECK_THROWS_AS(a.login("customer", "asha@example.com", "Wrong1234", kIp), AuthenticationException);
     }
-    // 5 failures recorded for this e-mail -> even the right password is now refused.
+    // 5 failures (1 + 4) recorded for this e-mail -> even the right password is now refused.
     CHECK_THROWS_AS(a.login("customer", "asha@example.com", "Secret123", kIp), TooManyRequestsException);
     // A different account is unaffected.
     reg(a, "other@example.com");
@@ -223,7 +223,7 @@ TEST(auth_admin_seed_and_role_separation) {
 TEST(auth_rejects_malformed_tokens) {
     auto db = authDb();
     AuthService a(*db, 30);
-    for (const std::string t : {std::string(), std::string("abc"), std::string(64, 'g'), std::string(64, 'a'),
+    for (const std::string& t : {std::string(), std::string("abc"), std::string(64, 'g'), std::string(64, 'a'),
                                 std::string("' OR 1=1 --")}) {
         CHECK_THROWS_AS(a.authenticate(t), AuthenticationException);
     }

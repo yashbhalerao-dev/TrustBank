@@ -2,6 +2,7 @@
 
 #include <argon2.h>
 
+#include <cstdint>
 #include <stdexcept>
 #include <vector>
 

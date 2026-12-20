@@ -61,33 +61,35 @@ void registerStaticRoutes(crow::SimpleApp& app, const std::string& frontendDir) 
     CROW_ROUTE(app, "/api").methods(M_GET, M_POST, M_PUT, M_PATCH, M_DELETE)(apiNotFound);
     CROW_ROUTE(app, "/api/<path>").methods(M_GET, M_POST, M_PUT, M_PATCH, M_DELETE)([apiNotFound](const std::string&) { return apiNotFound(); });
 
-    CROW_CATCHALL_ROUTE(app)
-    ([root](const crow::request& req, crow::response& res) {
+    // Static files use ordinary routes (not the catch-all): Crow 1.2.0 mis-frames responses that are
+    // written into the catch-all's response object once several headers are set (see DECISIONS D-009).
+    // Literal API routes registered earlier take priority over these wildcards.
+    auto serve = [root](const crow::request& req) {
         if (req.method != crow::HTTPMethod::GET && req.method != crow::HTTPMethod::HEAD) {
-            res.code = 405;
-            res.set_header("Content-Type", "text/plain; charset=utf-8");
-            res.body = "405 Method Not Allowed";
-            res.end();
-            return;
+            crow::response r(405, "405 Method Not Allowed");
+            r.set_header("Content-Type", "text/plain; charset=utf-8");
+            return r;
         }
         auto file = resolve(root, req.url);
         if (!file) {
-            res.code = 404;
-            res.set_header("Content-Type", "text/plain; charset=utf-8");
-            res.body = "404 Not Found";
-            res.end();
-            return;
+            crow::response r(404, "404 Not Found");
+            r.set_header("Content-Type", "text/plain; charset=utf-8");
+            response::applySecurityHeaders(r);
+            return r;
         }
         std::ifstream in(*file, std::ios::binary);
-        res.code = 200;
-        res.set_header("Content-Type", mimeFor(file->extension().string()));
-        response::applySecurityHeaders(res);
-        res.set_header("Cache-Control", "no-cache");
+        crow::response r(200);
+        r.set_header("Content-Type", mimeFor(file->extension().string()));
+        response::applySecurityHeaders(r);
+        r.set_header("Cache-Control", "no-cache");
         if (req.method == crow::HTTPMethod::GET) {
-            res.body.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+            r.body.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
         }
-        res.end();
-    });
+        return r;
+    };
+    CROW_ROUTE(app, "/").methods(M_GET, crow::HTTPMethod::HEAD, M_POST, M_PUT, M_PATCH, M_DELETE)(serve);
+    CROW_ROUTE(app, "/<path>").methods(M_GET, crow::HTTPMethod::HEAD, M_POST, M_PUT, M_PATCH, M_DELETE)(
+        [serve](const crow::request& req, const std::string&) { return serve(req); });
 }
 
 }  // namespace trustbank

@@ -54,6 +54,11 @@ Config Config::load() {
         if (t >= 1 && t <= 1440) cfg.sessionTtlMinutes = t;
     } catch (...) {
     }
+    try {
+        int r = std::stoi(get("TRUSTBANK_RATE_LIMIT_SCALE", std::to_string(cfg.rateLimitScale)));
+        if (r >= 1 && r <= 100000) cfg.rateLimitScale = r;
+    } catch (...) {
+    }
     const std::string secure = get("TRUSTBANK_COOKIE_SECURE", "false");
     cfg.cookieSecure = (secure == "true" || secure == "1");
     cfg.seedAdminEmail = get("TRUSTBANK_SEED_ADMIN_EMAIL", "");

@@ -19,7 +19,7 @@ int main() {
 
         trustbank::CustomerRepository customers(db);
         trustbank::AdminRepository admins(db);
-        trustbank::AuthService auth(db, cfg.sessionTtlMinutes);
+        trustbank::AuthService auth(db, cfg.sessionTtlMinutes, cfg.rateLimitScale);
         if (!cfg.seedAdminEmail.empty() && !cfg.seedAdminPassword.empty()) {
             if (auth.seedAdminIfEmpty(cfg.seedAdminEmail, cfg.seedAdminPassword)) {
                 std::cout << "Seeded first administrator: " << cfg.seedAdminEmail << "\n";
@@ -29,7 +29,7 @@ int main() {
         crow::SimpleApp app;
         trustbank::registerHealthRoutes(app, db);
         trustbank::registerAuthRoutes(app, auth, customers, admins, cfg.cookieSecure);
-        trustbank::registerStaticRoutes(app, cfg.frontendDir);  // must be last (catch-all)
+        trustbank::registerStaticRoutes(app, cfg.frontendDir);  // wildcard routes: keep last
 
         std::cout << "TrustBank " << TRUSTBANK_VERSION << " listening on http://localhost:" << cfg.port
                   << " (db: " << cfg.dbPath << ", frontend: " << cfg.frontendDir << ")\n";
